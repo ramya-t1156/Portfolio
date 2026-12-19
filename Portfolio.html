@@ -1,90 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Your Excellent Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramya T | Java Backend Developer</title>
+<meta name="description" content="Portfolio of Ramya T, Java backend developer and final-year B.Tech AI & Data Science student. Spring Boot, REST APIs, JWT, MySQL.">
+<style>
+  :root{
+    --navy:#1F3A5F; --blue:#3B6EA5; --ink:#1d2433; --muted:#5b6475; --line:#e3e7ee; --bg:#ffffff; --soft:#f5f7fb;
+    --serif:Cambria,Caladea,Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#9fc0ea; --blue:#7fa8da; --ink:#e8ecf3; --muted:#a2adbf; --line:#2a3345; --bg:#0f1521; --soft:#161e2d; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.65;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:700;letter-spacing:.04em;color:var(--navy);text-decoration:none}
+  .nav nav a{font-family:var(--sans);font-size:14px;margin-left:22px;text-decoration:none;color:var(--muted)}
+  .nav nav a:hover{color:var(--navy)}
+  .hero{padding-top:84px;padding-bottom:64px}
+  .hero .tag{font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+  .hero h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:10px 0 6px;color:var(--navy)}
+  .hero .role{font-size:clamp(19px,2.6vw,24px);color:var(--muted);margin:0 0 22px;min-height:1.6em}
+  .hero .role span{border-right:2px solid var(--blue);padding-right:4px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{border-color:transparent}}
+  .hero p.lead{max-width:640px;margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{font-family:var(--sans);font-size:14px;font-weight:600;padding:11px 20px;border-radius:8px;text-decoration:none;border:1px solid var(--navy);color:var(--navy);transition:.2s}
+  .btn.primary{background:var(--navy);color:var(--bg)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,58,95,.18)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;color:var(--navy);margin:0 0 26px;letter-spacing:.01em}
+  h2::after{content:"";display:block;width:42px;height:3px;background:var(--blue);margin-top:8px;border-radius:2px}
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(31,58,95,.12)}
+  .card h3{margin:0 0 4px;font-size:20px;color:var(--navy)}
+  .meta{font-family:var(--sans);font-size:13px;color:var(--muted);margin:0 0 12px}
+  .card ul{margin:10px 0 14px;padding-left:18px}
+  .card li{margin-bottom:6px;font-size:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:var(--sans);font-size:12.5px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--muted)}
+  .card a.link{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+  .card a.link:hover{text-decoration:underline}
+  .timeline{border-left:2px solid var(--line);padding-left:26px;margin-left:6px}
+  .timeline .item{position:relative}
+  .timeline .item::before{content:"";position:absolute;left:-34px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+  .skillrow{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:start;margin-bottom:14px}
+  .skillrow b{font-family:var(--sans);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+  ul.plain li span:last-child{font-family:var(--sans);font-size:13px;color:var(--muted);white-space:nowrap}
+  ul.plain a{color:var(--blue);text-decoration:none}
+  ul.plain a:hover{text-decoration:underline}
+  .contact p{max-width:560px}
+  footer{padding:30px 0 50px;text-align:center;font-family:var(--sans);font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:640px){ .nav nav a:nth-child(n+4){display:none} .skillrow{grid-template-columns:1fr;gap:4px} ul.plain li{flex-direction:column;gap:2px} }
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} .hero .role span{animation:none} html{scroll-behavior:auto} }
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">
-            <h1>Your Name</h1>
-            <p>Web Developer | UI/UX Designer</p>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#introduction">Introduction</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">RAMYA T</a>
+    <nav>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+      <a href="#skills">Skills</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-    <main>
+<main id="top">
+  <div class="wrap hero">
+    <div class="tag">Final-year B.Tech · AI &amp; Data Science</div>
+    <h1>Ramya T</h1>
+    <p class="role"><span id="typed">Java Backend Developer</span></p>
+    <p class="lead">I build backend systems with Java and Spring Boot. I interned at ServiceNow in 2026, and I enjoy turning ideas into reliable, well-structured software.</p>
+    <div class="btns">
+      <a class="btn primary" href="Ramya-T-Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      <a class="btn" href="https://github.com/ramya-t1156" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ramya-t-90a925291/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="mailto:ramyathangamuthu7783@gmail.com">Email me</a>
+    </div>
+  </div>
 
-        <!-- 1. Introduction Section -->
-        <section id="introduction">
-            <div class="intro-text">
-                <h2>Hello, I'm Your Name</h2>
-                <p>A passionate web developer and UI/UX designer with a focus on creating seamless and intuitive digital experiences.</p>
-            </div>
-            <div class="intro-image">
-                <!-- Add an image of yourself -->
-                <img src="your-image.jpg" alt="Your Image">
-            </div>
-        </section>
+  <section id="about"><div class="wrap reveal">
+    <h2>About</h2>
+    <p>I'm a final-year B.Tech student in Artificial Intelligence and Data Science at Sri Eshwar College of Engineering (CGPA 8.4). My focus is Java backend development: REST APIs, authentication, and relational databases.</p>
+    <p>At ServiceNow I worked on an enterprise automation service, from feature development and debugging to a production release. Outside work I build full-stack projects, practise data structures and algorithms (250+ LeetCode problems), and am strengthening my system design fundamentals. I'm also curious about bringing AI and NLP into real applications.</p>
+  </div></section>
 
-        <!-- 2. Skills Showcase -->
-        <section id="skills">
-            <h2>Skills</h2>
-            <!-- Include visual elements like icons, charts, etc. -->
-            <div class="skill">
-                <img src="images/html-icon.png" alt="HTML Icon">
-                <p>HTML5</p>
-            </div>
-            <div class="skill">
-                <img src="images/css-icon.png" alt="CSS Icon">
-                <p>CSS3</p>
-            </div>
-            <!-- Add more skills as needed -->
-        </section>
+  <section id="experience"><div class="wrap reveal">
+    <h2>Experience</h2>
+    <div class="timeline"><div class="item">
+      <h3 style="margin:0;font-size:21px;color:var(--navy)">Associate Software Engineer Intern, ServiceNow</h3>
+      <p class="meta">IA Automation Team · May 2026 – July 2026 · <a href="https://drive.google.com/file/d/1dwtUiXe81WO9YzOjf80Ik7Zt3lrKnXAL/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--blue)">Internship certificate</a></p>
+      <ul>
+        <li>Developed and enhanced features for the <b>Instance Copy Automation</b> service, including the Instance Copy Catalog Form, using ServiceNow scripting, catalog forms, workflows and platform configuration.</li>
+        <li>Contributed to development, testing and debugging of the <b>Capability Feature</b>, released to production.</li>
+        <li>Worked on development and testing of the <b>Disable Authentication</b> feature.</li>
+        <li>Categorized previously uncategorized Instance Copy failures and performed debugging and root-cause analysis to identify recurring error patterns.</li>
+      </ul>
+    </div></div>
+  </div></section>
 
-        <!-- 3. Project Carousel -->
-        <section id="projects">
-            <h2>Projects</h2>
-            <!-- Integrate a carousel or image slider -->
-            <!-- Include project titles, descriptions, technologies, and links -->
-        </section>
+  <section id="projects"><div class="wrap reveal">
+    <h2>Projects</h2>
+    <div class="grid g3">
+      <article class="card">
+        <h3>Online Event Management System</h3>
+        <p class="meta">2025 · Full-stack</p>
+        <ul>
+          <li>Spring Boot backend with a Controller-Service-Repository structure and Spring Data JPA on MySQL.</li>
+          <li><b>20+ REST endpoints</b> for authentication, events, bookings and users.</li>
+          <li><b>JWT authentication</b> with Spring Security and role-based access for Admin, Organizer and User.</li>
+          <li>React frontend deployed on Vercel.</li>
+        </ul>
+        <div class="chips" style="margin-bottom:14px"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Spring Security</span><span class="chip">JWT</span><span class="chip">MySQL</span><span class="chip">React</span></div>
+        <a class="link" href="https://github.com/ramya-t1156/Online-event-booking-system" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>MozhiMate: Smart Reading Assistant</h3>
+        <p class="meta">2026 · NLP &amp; web app</p>
+        <ul>
+          <li>Flask app giving real-time word meanings, pronunciation and examples from text, speech, images and PDFs.</li>
+          <li>Integrated OCR and speech recognition; quiz-based word-difficulty scorer using TensorFlow/Keras.</li>
+          <li>MongoDB storage with revision, quizzes, streaks and analytics.</li>
+        </ul>
+        <div class="chips" style="margin-bottom:14px"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MongoDB</span><span class="chip">NLP</span><span class="chip">OCR</span></div>
+        <a class="link" href="https://github.com/ramya-t1156/mozhimate-smart-reading-assistant" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Book Recommendation System</h3>
+        <p class="meta">2024 · Machine learning</p>
+        <ul>
+          <li>Popularity ranking and item-based collaborative filtering using cosine similarity on user-book ratings.</li>
+          <li>Built with Pandas, NumPy and scikit-learn on a dataset of 270,000+ books.</li>
+          <li>Flask web interface with HTML and CSS.</li>
+        </ul>
+        <div class="chips" style="margin-bottom:14px"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span></div>
+        <a class="link" href="https://github.com/ramya-t1156/Book-Recommendation-System" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+    </div>
+  </div></section>
 
-        <!-- 4. About Me Section -->
-        <section id="about">
-            <h2>About Me</h2>
-            <p>I am a creative and detail-oriented professional with a strong background in web development. My journey began...</p>
-        </section>
+  <section id="skills"><div class="wrap reveal">
+    <h2>Technical skills</h2>
+    <div class="skillrow"><b>Languages</b><div class="chips"><span class="chip">Java</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">Python (Basics)</span><span class="chip">SQL</span></div></div>
+    <div class="skillrow"><b>Backend</b><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Framework</span><span class="chip">Spring Security</span><span class="chip">Spring Data JPA</span><span class="chip">JWT</span><span class="chip">REST APIs</span></div></div>
+    <div class="skillrow"><b>Frontend</b><div class="chips"><span class="chip">React</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+    <div class="skillrow"><b>Databases</b><div class="chips"><span class="chip">MySQL</span><span class="chip">MongoDB</span></div></div>
+    <div class="skillrow"><b>Tools</b><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Postman</span><span class="chip">VS Code</span></div></div>
+    <div class="skillrow"><b>Fundamentals</b><div class="chips"><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span><span class="chip">Computer Networks</span><span class="chip">System Design Fundamentals</span></div></div>
+  </div></section>
 
-        <!-- 5. Contact Form -->
-        <section id="contact">
-            <h2>Contact Me</h2>
-            <!-- Integrate a contact form with JavaScript validation -->
-            <form id="contactForm">
-                <!-- Form fields for name, email, message, etc. -->
-                <button type="submit">Send Message</button>
-            </form>
-        </section>
+  <section id="achievements"><div class="wrap reveal">
+    <h2>Achievements &amp; certifications</h2>
+    <div class="grid g2">
+      <div>
+        <ul class="plain">
+          <li><span><b>Amazon Future Engineer Scholar</b></span><span>2023 – 2027</span></li>
+          <li><span><b>2nd place</b>, Buildathon (internal hackathon)</span><span>Sri Eshwar</span></li>
+          <li><span><b>LeetCode:</b> 250+ problems, max contest rating 1,661 · <a href="https://leetcode.com/u/ramya-t1156/" target="_blank" rel="noopener">profile</a></span><span></span></li>
+          <li><span><b>Cambridge Linguaskill</b>, B2 English</span><span></span></li>
+        </ul>
+      </div>
+      <div>
+        <ul class="plain">
+          <li><span>Affective Computing · <a href="https://drive.google.com/file/d/1Mh7b8tgXyjxtSs1V5y205FOzLxd_XPbC/view?usp=sharing" target="_blank" rel="noopener">NPTEL</a></span><span>2026</span></li>
+          <li><span>Java Programming · <a href="https://www.udemy.com/certificate/UC-175f7580-f8f7-4bfd-9951-bd20b0a02a9f/" target="_blank" rel="noopener">Udemy</a></span><span>2025</span></li>
+          <li><span>DSA using C and C++ · <a href="https://www.udemy.com/certificate/UC-a55f4f70-fc60-44f2-8d8b-94f4ef18f880/" target="_blank" rel="noopener">Udemy</a></span><span>2024</span></li>
+          <li><span>Problem-Solving Basics · <a href="https://www.hackerrank.com/certificates/9fbd4ce4f879" target="_blank" rel="noopener">HackerRank</a></span><span>2024</span></li>
+          <li><span>Database Management System · <a href="https://drive.google.com/file/d/1q7od4zYWEHqyL6He4QUHSc8dL_PfnMqt/view?usp=sharing" target="_blank" rel="noopener">NPTEL</a></span><span>2024</span></li>
+          <li><span>Basics of SQL · <a href="https://drive.google.com/file/d/19wXYuaCg8uYK1QtyioSFR5RrQIFyk1HE/view?usp=sharing" target="_blank" rel="noopener">HackerRank</a></span><span>2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
 
-    </main>
+  <section id="contact"><div class="wrap reveal contact">
+    <h2>Contact</h2>
+    <p>I'm always happy to talk about backend development, projects and opportunities. The quickest way to reach me is email or LinkedIn.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:ramyathangamuthu7783@gmail.com">ramyathangamuthu7783@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/ramya-t-90a925291/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ramya-t1156" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div></section>
+</main>
 
-    <!-- 6. Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 Your Name. All Rights Reserved.</p>
-            <!-- Relevant links and social media icons -->
-        </div>
-    </footer>
+<footer>© <span id="yr">2026</span> Ramya T</footer>
 
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // rotating role text
+  (function(){
+    var el=document.getElementById('typed');
+    var words=['Java Backend Developer','Spring Boot & REST APIs','Software Engineer','ServiceNow Intern, 2026'];
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){el.textContent=words[0];return;}
+    var w=0,c=0,del=false;
+    function tick(){
+      var word=words[w];
+      el.textContent=word.slice(0,c);
+      if(!del&&c<word.length){c++;setTimeout(tick,70);}
+      else if(!del){del=true;setTimeout(tick,1400);}
+      else if(c>0){c--;setTimeout(tick,35);}
+      else{del=false;w=(w+1)%words.length;setTimeout(tick,300);}
+    }
+    tick();
+  })();
+  // reveal on scroll
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
 </body>
 </html>
